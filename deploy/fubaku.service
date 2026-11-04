@@ -1,0 +1,41 @@
+# /etc/systemd/system/fubaku.service
+#
+# Host password is typed on the terminal at start. There is no password in the
+# unit file, the environment, or argv. For an unattended boot use a systemd
+# credential and pass it to stdin; that is a separate decision.
+
+[Unit]
+Description=YourCloud core
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fubaku
+Group=fubaku
+RuntimeDirectory=fubaku
+RuntimeDirectoryMode=0755
+StateDirectory=fubaku
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/fubaku
+ExecStart=/usr/local/bin/fubaku --data /var/lib/fubaku serve --socket /run/fubaku/core.sock --secure-cookie
+Restart=on-failure
+RestartSec=3
+StandardInput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+
+# Resource caps from the plan.
+MemoryHigh=384M
+MemoryMax=448M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/fubaku
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
