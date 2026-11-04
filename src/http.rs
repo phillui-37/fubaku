@@ -429,7 +429,7 @@ fn require_web(principal: &Principal) -> Result<(), ApiError> {
 async fn totp_enroll(State(state): State<AppState>, principal: Principal) -> Result<Json<serde_json::Value>, ApiError> {
     require_web(&principal)?;
     let secret = totp::new_secret();
-    let issuer = "YourCloud".to_string();
+    let issuer = "fubaku".to_string();
     let account = principal.username.clone();
     let url = totp::otpauth_url(&secret, &issuer, &account);
     db(&state, {
