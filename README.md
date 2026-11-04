@@ -28,10 +28,6 @@ fubaku --data /var/lib/fubaku user add --name alice
 fubaku --data /var/lib/fubaku serve --socket /run/fubaku/core.sock --secure-cookie
 ```
 
-See [deployment](docs/deployment.md) for the systemd unit, nginx ingress, and
-container build. See [threat model](docs/threat-model.md) for the trust
-boundaries.
-
 ## Status
 
 Milestones M0–M7b are implemented. The 70-test suite passes on macOS, native
